@@ -642,6 +642,29 @@ body{
 @media(max-width:600px){
   .night-facts{grid-template-columns:1fr 1fr;}
 }
+.map-scroll{overflow-x:auto;position:relative;}
+.river-map{width:800px;}
+.river-path{width:100%;height:100%;}
+.bridge-label{pointer-events:none;}
+.bridge-mark:first-of-type .bridge-label{left:-10px;transform:none;}
+.map-info{background:white!important;}
+@media(max-width:910px){
+  .map-wrap{padding:18px;}
+  .map-title{font-size:13px;letter-spacing:1px;line-height:1.75;margin-bottom:0;}
+  .map-title::after{content:"左右滑动地图，查看更多桥梁";display:block;color:#80560b;}
+  .map-wrap::before{pointer-events:none;}
+  .map-info{padding:16px;gap:12px;margin-top:12px;}
+  .river-map{height:250px;}
+  .nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:5px 4px;}
+  .nav a{text-align:center;padding:7px 0;letter-spacing:0.06em;white-space:nowrap;font-size:12px;}
+  .title-block{width:100%;top:9%;}
+  .title-block .en{letter-spacing:0.2em;}
+  .enter-btn{white-space:nowrap;padding:14px 32px;}
+  .cover{height:100svh;}
+  .section{padding:92px 16px 54px;}
+  .sec-title{margin-bottom:28px;}
+  .bridge-gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));}
+}
 </style>
 </head>
 <body>
@@ -754,7 +777,7 @@ body{
 
   <div class="map-wrap">
     <div class="map-title">▼ 点击桥上红色圆点查看详情 · 点击选中后可在下方查看介绍 ▼</div>
-    <div class="river-map" id="riverMap">
+    <div class="map-scroll"><div class="river-map" id="riverMap">
       <!-- 海河曲线 -->
       <svg class="river-path" viewBox="0 0 800 350" preserveAspectRatio="none">
         <!-- 两岸 -->
@@ -809,7 +832,7 @@ body{
       </div>
     </div>
 
-    <div class="map-info" id="mapInfo">
+    </div><div class="map-info" id="mapInfo">
       <div class="info-icon">👁</div>
       <div>
         <h3>永乐桥 · 天津之眼</h3>
